@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ตอบปัญหาธรรมะออนไลน์</title>
+<meta name="description" content="เว็ปแอพตอบปัญหาธรรมะออนไลน์ สไตล์โมเดิร์น ค้นหา-สุ่ม-บุ๊กมาร์ก" />
+<style>
+  :root{
+    --bg: #0b0c10;
+    --card: rgba(255,255,255,0.08);
+    --card-hover: rgba(255,255,255,0.12);
+    --text: #eaf2f8;
+    --muted: #9fb3c8;
+    --primary: #76e4f7;
+    --ring: 0 0 0 3px rgba(118,228,247,.35);
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+    --blur: saturate(140%) blur(6px);
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f6f8fb;
+      --card: rgba(255,255,255,0.85);
+      --card-hover: #ffffff;
+      --text:#1d2939;
+      --muted:#566c87;
+      --primary:#0ea5e9;
+      --shadow: 0 8px 24px rgba(16,24,40,.12);
+      --blur: saturate(120%) blur(4px);
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family: ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Noto Sans", sans-serif;
+    color:var(--text); background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(14,165,233,.22), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(16,185,129,.20), transparent 60%),
+      var(--bg);
+    min-height:100dvh;
+    display:flex; align-items:center; justify-content:center;
+    padding:32px;
+  }
+  .app{
+    width:min(980px, 100%); display:grid; gap:20px;
+  }
+  header{
+    background:var(--card);
+    backdrop-filter:var(--blur);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius: calc(var(--radius) + 4px);
+    box-shadow: var(--shadow);
+    padding:20px clamp(16px, 3vw, 28px);
+    display:grid; gap:14px;
+  }
+  .title{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  }
+  .logo{
+    width:40px; height:40px; border-radius:12px;
+    background: linear-gradient(135deg, var(--primary), #22c55e);
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.25);
+    display:grid; place-items:center;
+  }
+  .logo svg{width:22px; height:22px; fill:white}
+  h1{font-size: clamp(20px, 2.4vw, 28px); margin:0}
+  .sub{color:var(--muted); font-size:14px}
+  .bar{
+    display:flex; gap:10px; flex-wrap:wrap;
+  }
+  .input, .btn{
+    border-radius: 12px; border:1px solid rgba(255,255,255,.16);
+    background: var(--card);
+    color:var(--text);
+    padding:12px 14px;
+    outline:none;
+    transition:.2s ease;
+    backdrop-filter: var(--blur);
+  }
+  .input{
+    flex:1 1 320px; display:flex; align-items:center; gap:10px;
+  }
+  .input input{
+    border:none; outline:none; background:transparent; width:100%;
+    color:inherit; font-size:16px;
+  }
+  .input:focus-within{ box-shadow: var(--ring); border-color: transparent }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; cursor:pointer; user-select:none;
+    font-weight:600;
+  }
+  .btn:hover{ transform: translateY(-1px); background: var(--card-hover) }
+  .btn:active{ transform: translateY(0) }
+  .grid{
+    display:grid; gap:14px;
+  }
+  .card{
+    background:var(--card); border:1px solid rgba(255,255,255,.12);
+    backdrop-filter: var(--blur);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow:hidden;
+    transition:.25s ease;
+  }
+  .q{
+    display:flex; align-items:flex-start; gap:12px; padding:16px 18px; cursor:pointer;
+  }
+  .q:hover{ background: var(--card-hover) }
+  .q h3{ margin:0; font-size: clamp(16px, 2vw, 18px) }
+  .meta{ color:var(--muted); font-size:12.5px; margin-top:4px }
+  .icons{ margin-left:auto; display:flex; gap:8px }
+  .icon-btn{
+    display:grid; place-items:center; width:34px; height:34px; border-radius:10px;
+    border:1px solid rgba(255,255,255,.14); background:transparent; cursor:pointer;
+  }
+  .icon-btn[aria-pressed="true"]{ background: rgba(34,197,94,.18); border-color: rgba(34,197,94,.4) }
+  .icon-btn svg{ width:18px; height:18px; fill:var(--muted) }
+  .a{
+    display:grid; grid-template-rows: 0fr;
+    transition: grid-template-rows .25s ease;
+  }
+  .a.open{ grid-template-rows: 1fr }
+  .a > div{ overflow:hidden }
+  .ans{ padding:0 18px 18px 52px; color: var(--text); line-height:1.7; }
+  .foot{
+    color:var(--muted); font-size:12.5px; padding:0 18px 18px 52px;
+    display:flex; gap:16px; flex-wrap:wrap;
+  }
+  .tag{ padding:3px 8px; border-radius:999px; border:1px dashed rgba(255,255,255,.25); }
+  footer{
+    display:flex; justify-content:center; color:var(--muted); font-size:12.5px; padding:6px;
+  }
+  .empty{
+    text-align:center; color:var(--muted); padding:40px 16px;
+  }
+</style>
+</head>
+<body>
+  <main class="app" id="app" aria-live="polite">
+    <header>
+      <div class="title">
+        <div class="logo" aria-hidden="true">
+          <!-- Lotus icon -->
+          <svg viewBox="0 0 24 24" role="img" aria-label="โลโก้ดอกบัว">
+            <path d="M12 3c2 3 3 5.5 3 7.5S13.5 14 12 14s-3-.5-3-3.5S10 6 12 3zM5 7c2.5 1.2 4 3 4.5 5S8 15.5 6 15 3.5 13 3 10.5 3.5 8 5 7zm14 0c1.5 1 2 2.5 2 3.5S20.5 15 18 15s-3.5-2-3.5-3c.5-2 2-3.8 4.5-5zM4 18c2.5 2 5.3 3 8 3s5.5-1 8-3c-2.6.2-5.4-1.1-8-1.1S6.6 18.2 4 18z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>ตอบปัญหาธรรมะออนไลน์</h1>
+          <div class="sub">ค้นหาคำถาม • คลิกเพื่อดูคำตอบ • บุ๊กมาร์กเก็บไว้ภายหลัง</div>
+        </div>
+      </div>
+      <div class="bar" role="toolbar" aria-label="แถบเครื่องมือ">
+        <label class="input" aria-label="ค้นหา">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 015.65 11.17l4.59 4.58-1.42 1.42-4.58-4.59A7 7 0 1110 3zm0 2a5 5 0 100 10 5 5 0 000-10z"/></svg>
+          <input id="search" placeholder="พิมพ์คำสำคัญ เช่น กรรม, สมาธิ, ศีล 5..." />
+        </label>
+        <button class="btn" id="randomBtn" type="button" aria-label="สุ่มคำถาม">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 7l-1.41 1.41L15.17 11H10a4 4 0 00-3.2 1.6l-1.2 1.6H3v2h3.6l1.6-2.13A2 2 0 0110 13h5.17l-2.58 2.58L14 17l5-5-5-5zM7.6 7H3v2h3.6l1.6 2.13A2 2 0 0010 12h2v-2h-2a4 4 0 01-3.2-1.6L7.6 7z"/></svg>
+          สุ่มคำถาม
+        </button>
+        <button class="btn" id="showBookmarks" type="button" aria-label="แสดงที่บันทึก">ที่บันทึก</button>
+        <button class="btn" id="showAll" type="button" aria-label="แสดงทั้งหมด">ทั้งหมด</button>
+      </div>
+    </header>
+
+    <section class="grid" id="list" aria-label="รายการคำถาม"></section>
+    <div class="empty" id="empty" hidden>ไม่พบคำถามที่ตรงกับคำค้น 🙏</div>
+
+    <footer>© <span id="year"></span> Dhamma Q&A — สร้างเพื่อการศึกษา</footer>
+  </main>
+
+<script>
+/** ข้อมูลคำถาม-คำตอบ (10 ข้อ) **/
+const QA = [
+  {
+    id: 1,
+    q: "ทำไมทำดีแล้วยังเจอเรื่องไม่ดีอยู่?",
+    a: `ผลของกรรมไม่ได้ออกพร้อมกันทั้งหมด บางอย่างเป็นผลของกรรมเก่า บางอย่างเป็นผลของเหตุปัจจุบัน
+        ทำดีแล้ว “เหตุแห่งความดี” ได้ถูกปลูกไว้แน่นอน ส่วนสิ่งไม่ดีที่เจอเป็นบทเรียนให้เพิ่มสติ ปัญญา และขันติ
+        หลักปฏิบัติ: ทำดีต่อเนื่อง (ทาน-ศีล-ภาวนา), รักษาใจเป็นกลางต่อผล, ใช้ปัญญาแก้เหตุปัจจุบัน.`,
+    tags: ["กรรม", "เหตุ–ผล", "ขันติ"]
+  },
+  {
+    id: 2,
+    q: "ศีล 5 จำเป็นแค่ไหนในชีวิตประจำวัน?",
+    a: `ศีล 5 คือฐานความปลอดภัยของตนและสังคม ช่วยลดอกุศลกรรมทางกายวาจา ทำให้จิตโปร่ง ใจนิ่ง
+        จิตที่ไม่กังวลเพราะศีลดี จะภาวนาได้ง่ายและเห็นความจริงได้เร็วขึ้น.`,
+    tags: ["ศีล", "พื้นฐานปฏิบัติ"]
+  },
+  {
+    id: 3,
+    q: "นั่งสมาธิแล้วฟุ้งซ่าน ควรทำอย่างไร?",
+    a: `ฟุ้งซ่านคืออาการธรรมดาของจิต ให้รู้ทันอาการนั้นอย่างอ่อนโยน กลับมาที่ลมหายใจหรือคำภาวนา
+        เทคนิค: สั้น-บ่อย-สม่ำเสมอ, ผ่อนคลายร่างกายก่อนนั่ง, ลดคาเฟอีน-มือถือ, กำหนดเวลาแน่นอนทุกวัน.`,
+    tags: ["สมาธิ", "สติ", "ภาวนา"]
+  },
+  {
+    id: 4,
+    q: "อโหสิกรรมคืออะไร ใช้อย่างไรให้ถูก?",
+    a: `อโหสิกรรมคือการวางเวร วางอาฆาต ปล่อยความผูกพยาบาทในใจ ไม่ใช่ลบล้างผลกรรม
+        เมื่อใจวาง เวรภายในดับ สุขภาพใจดีขึ้น และเปิดโอกาสสร้างเหตุใหม่ที่ดี.`,
+    tags: ["เมตตา", "อภัย"]
+  },
+  {
+    id: 5,
+    q: "ทำบุญกับใครจึงได้อานิสงส์มาก?",
+    a: `อานิสงส์ขึ้นกับ “คุณธรรมผู้รับ + เจตนาผู้ให้” ผู้รับที่มีศีล มีธรรม และผู้ให้มีใจเลื่อมใส ไม่หวังผลเกินควร
+        บุญแท้คือใจที่ใส เบา พร้อมแบ่งปัน.`,
+    tags: ["ทาน", "เจตนา"]
+  },
+  {
+    id: 6,
+    q: "ทุกข์เกิดจากอะไร ตามอริยสัจ 4?",
+    a: `ทุกข์ (dukkha) เกิดจากตัณหาและอวิชชา ยึดว่าของเรา-เรา
+        ทางออกคือมรรคมีองค์ 8 พัฒนาเห็นไตรลักษณ์ในกายใจ จนคลายยึด.`,
+    tags: ["อริยสัจ4", "ปัญญา"]
+  },
+  {
+    id: 7,
+    q: "ฝึกเมตตายังไงให้รู้สึกจริง?",
+    a: `เริ่มจากตนเอง—วางใจอ่อนโยนกับข้อบกพร่องของตัวเอง
+        ใช้ถ้อยคำสั้น ๆ เช่น “ขอให้เป็นสุขกายสุขใจ” ส่งให้ตนเอง คนรัก คนกลาง ๆ คนที่ยาก แล้วขยายสู่สรรพสัตว์
+        สม่ำเสมอวันละ 5–10 นาที ผลจะค่อย ๆ ชัด.`,
+    tags: ["เมตตาภาวนา", "เมตตา"]
+  },
+  {
+    id: 8,
+    q: "ทำอย่างไรเมื่อเผลอพูดทำร้ายใจคนอื่น?",
+    a: `ยอมรับโดยไม่แก้ตัว ขอขมาอย่างจริงใจ ตั้งใจชดเชยด้วยการกระทำที่ดี
+        ฝึกสติที่ปาก: หยุด–หายใจ–คิด ก่อนพูด ตรวจสอบว่า จริง • เป็นประโยชน์ • พูดด้วยใจเมตตา หรือไม่.`,
+    tags: ["วจีสุจริต", "สติ"]
+  },
+  {
+    id: 9,
+    q: "อยากปฏิบัติแต่ชีวิตยุ่งมาก ทำไงดี?",
+    a: `เปลี่ยนจาก “เพิ่มเวลา” เป็น “แทรกเวลา”: ลมหายใจ 3 รอบก่อนเริ่มงาน, เดินรู้สึกเท้าระหว่างย้ายที่, ตั้งนาฬิกาเตือนสติทุกชั่วโมง
+        คืนนี้ 5 นาทีทบทวนวัน—อะไรพาใจฟุ้ง อะไรพาใจสงบ แล้วตั้งใจใหม่พรุ่งนี้.`,
+    tags: ["ชีวิตประจำวัน", "ไมโครเมดิเตชัน"]
+  },
+  {
+    id: 10,
+    q: "ความไม่เที่ยง (อนิจจัง) ฝึกเห็นในชีวิตจริงอย่างไร?",
+    a: `สังเกตการเปลี่ยนแปลงเล็ก ๆ เช่น ลมหายใจเข้า-ออก อารมณ์มา-ไป เสียงเกิด-ดับ
+        ใช้ถ้อยคำกำกับเบา ๆ “เกิด–ดับ…เกิด–ดับ” ใจจะค่อย ๆ คลายการยึดติด.`,
+    tags: ["ไตรลักษณ์", "วิปัสสนา"]
+  }
+];
+
+const $ = sel => document.querySelector(sel);
+const list = $("#list");
+const search = $("#search");
+const empty = $("#empty");
+const randomBtn = $("#randomBtn");
+const showBookmarks = $("#showBookmarks");
+const showAll = $("#showAll");
+const year = $("#year");
+year.textContent = new Date().getFullYear();
+
+const storeKey = "dhamma-bookmarks-v1";
+let bookmarks = new Set(JSON.parse(localStorage.getItem(storeKey) || "[]"));
+let showingBookmarks = false;
+
+function render(items){
+  list.innerHTML = "";
+  if(items.length === 0){
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+
+  items.forEach(item=>{
+    const card = document.createElement("article");
+    card.className = "card";
+    card.setAttribute("data-id", item.id);
+
+    const q = document.createElement("button");
+    q.className = "q";
+    q.type = "button";
+    q.setAttribute("aria-expanded","false");
+    q.innerHTML = `
+      <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--primary),#22c55e);display:grid;place-items:center;flex:0 0 28px;">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12h2a8 8 0 1116 0h2c0-5.52-4.48-10-10-10zM4 12H2c0 3.87 2.69 7.11 6.28 7.87l.42-1.96A6 6 0 014 12z"/></svg>
+      </div>
+      <div>
+        <h3>${escapeHTML(item.q)}</h3>
+        <div class="meta">#${item.id} • ${item.tags.map(t=>`<span class="tag">${t}</span>`).join(" ")}</div>
+      </div>
+      <div class="icons">
+        <button class="icon-btn bookmark" type="button" aria-label="บันทึกคำถาม" aria-pressed="${bookmarks.has(item.id)}" title="บันทึก">
+          <svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 011 1v19l-7-4-7 4V3a1 1 0 011-1z"/></svg>
+        </button>
+        <button class="icon-btn copy" type="button" aria-label="คัดลอกคำตอบ" title="คัดลอก">
+          <svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 00-2 2v12h2V3h12V1zm3 4H8a2 2 0 00-2 2v16l6-3 6 3V7a2 2 0 00-2-2z"/></svg>
+        </button>
+      </div>
+    `;
+
+    const aWrap = document.createElement("div");
+    aWrap.className = "a";
+    const aInner = document.createElement("div");
+    aInner.innerHTML = `
+      <div class="ans">${formatText(item.a)}</div>
+      <div class="foot">
+        <span>ป้ายกำกับ:</span>
+        ${item.tags.map(t=>`<span class="tag">${t}</span>`).join("")}
+      </div>
+    `;
+    aWrap.appendChild(aInner);
+
+    q.addEventListener("click", ()=>{
+      const open = aWrap.classList.toggle("open");
+      q.setAttribute("aria-expanded", open);
+    });
+
+    q.querySelector(".bookmark").addEventListener("click", (e)=>{
+      e.stopPropagation();
+      toggleBookmark(item.id, e.currentTarget);
+    });
+
+    q.querySelector(".copy").addEventListener("click", async (e)=>{
+      e.stopPropagation();
+      const text = `ถาม: ${item.q}\nตอบ: ${stripHTML(item.a)}`;
+      try{
+        await navigator.clipboard.writeText(text);
+        toast("คัดลอกแล้ว");
+      }catch{
+        toast("ไม่สามารถคัดลอก");
+      }
+    });
+
+    card.appendChild(q);
+    card.appendChild(aWrap);
+    list.appendChild(card);
+  });
+}
+
+function escapeHTML(s){
+  return s.replace(/[&<>"']/g, c=>({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+}
+function stripHTML(s){
+  const d = document.createElement("div"); d.innerHTML = s; return d.textContent || d.innerText || "";
+}
+function formatText(s){
+  // แปลงบรรทัดให้สวย อ่านง่าย
+  const lines = stripHTML(s).split(/\n/).map(l=>l.trim()).filter(Boolean);
+  return lines.map(p=>`<p>${escapeHTML(p)}</p>`).join("");
+}
+
+function filterList(){
+  const term = search.value.trim().toLowerCase();
+  let items = [...QA];
+  if(showingBookmarks) items = items.filter(x=>bookmarks.has(x.id));
+  if(term){
+    items = items.filter(x =>
+      x.q.toLowerCase().includes(term) ||
+      x.a.toLowerCase().includes(term) ||
+      x.tags.some(t=>t.toLowerCase().includes(term))
+    );
+  }
+  render(items);
+}
+
+function randomOpen(){
+  const items = showingBookmarks ? QA.filter(x=>bookmarks.has(x.id)) : QA;
+  if(items.length===0){ toast("ยังไม่มีคำถามที่บันทึก"); return; }
+  const pick = items[Math.floor(Math.random()*items.length)];
+  // เปิดรายการนั้น
+  const idx = items.findIndex(i=>i.id===pick.id);
+  // รีเรนเดอร์ให้แน่ใจว่าอยู่ในหน้าปัจจุบัน
+  filterList();
+  const card = list.querySelector(`[data-id="${pick.id}"]`);
+  if(card){
+    card.scrollIntoView({behavior:"smooth", block:"center"});
+    const qBtn = card.querySelector(".q");
+    const aWrap = card.querySelector(".a");
+    aWrap.classList.add("open");
+    qBtn.setAttribute("aria-expanded","true");
+  }
+}
+
+function toggleBookmark(id, btn){
+  if(bookmarks.has(id)) bookmarks.delete(id); else bookmarks.add(id);
+  localStorage.setItem(storeKey, JSON.stringify([...bookmarks]));
+  btn.setAttribute("aria-pressed", bookmarks.has(id));
+  toast(bookmarks.has(id) ? "บันทึกแล้ว" : "ลบออกจากที่บันทึก");
+}
+
+function toast(msg){
+  const el = document.createElement("div");
+  el.textContent = msg;
+  el.style.position="fixed";
+  el.style.left="50%"; el.style.bottom="28px";
+  el.style.transform="translateX(-50%)";
+  el.style.background="rgba(0,0,0,.7)";
+  el.style.color="#fff"; el.style.padding="10px 14px";
+  el.style.borderRadius="12px"; el.style.fontSize="14px";
+  el.style.backdropFilter="blur(4px)";
+  el.style.zIndex=9999; el.style.boxShadow="0 6px 20px rgba(0,0,0,.3)";
+  document.body.appendChild(el);
+  setTimeout(()=>{ el.style.opacity="0"; el.style.transition="opacity .4s"; }, 1200);
+  setTimeout(()=> el.remove(), 1700);
+}
+
+// Events
+search.addEventListener("input", filterList);
+randomBtn.addEventListener("click", randomOpen);
+showBookmarks.addEventListener("click", ()=>{
+  showingBookmarks = true; filterList();
+  showBookmarks.classList.add("active");
+});
+showAll.addEventListener("click", ()=>{
+  showingBookmarks = false; filterList();
+  showBookmarks.classList.remove("active");
+});
+
+// Init
+filterList();
+
+// Accessbility: เปิดด้วยแป้นพิมพ์ Enter/Space ก็ทำงานแล้วเพราะเป็นปุ่ม
+</script>
+</body>
+</html>
